@@ -25,7 +25,7 @@ Assets are divided up among the 4 main asset files typically named zz_JKG_Assets
 **zz_JKG_Assets2.pk3** contains a **models** directory with the following sub-directory:
 * Weapons
 
-zz_JKG_Assets3.pk3 contains the following directories:
+**zz_JKG_Assets3.pk3** contains the following directories:
 * effects
 * envmaps
 * fonts
@@ -36,7 +36,7 @@ zz_JKG_Assets3.pk3 contains the following directories:
 * sprites
 * textures
 
-zz_JKG_Assets4.pk3 contains a **gfx** directory with the following sub-directories:
+**zz_JKG_Assets4.pk3** contains a **gfx** directory with the following sub-directories:
 * 2d
 * Atmospheric
 * avatars
