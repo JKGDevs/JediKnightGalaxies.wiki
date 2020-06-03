@@ -116,7 +116,9 @@ You may wish to make a script or use a make file to move these automatically for
 
 ### 9. Test the Game ###
 Now we just need to make sure the game built correctly by trying to run it.  Navigate to the jkgalaxies directory created in step 8 and run the following in terminal:
-```bash ./jkgalaxies.x86_64 +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set r_fullscreen 0```
+```./jkgalaxies.x86_64 +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set r_fullscreen 0```
+
+Alternatively, you may wish to make a bash script (.sh) file containing the above instead.
 
 This should launch the client.  Keep in mind you can change the parameters of this command arg as needed with your setup, but this is the default setup for official releases (r_fullscreen 0 is not needed, but it is usually convenient to debug the game in windowed mode).
 
