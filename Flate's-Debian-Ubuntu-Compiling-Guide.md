@@ -82,7 +82,6 @@ Second, we'll now need to move the JKGalaxies data into a pk3, navigate back to 
 Finally, similar to step two we're going to go back to the Jedi Knight Galaxies directory where we cloned the repo, and copy the contents of the `JKGServer` directory into the JKG subdirectory.
 
 When finished with step 8, your JKG install should look like this:
-When finished the directory structure should look like this:  
 
 ```
 --- Jedi Academy (or Star Wars: Jedi Knight: Jedi Academy if on a CD game)
