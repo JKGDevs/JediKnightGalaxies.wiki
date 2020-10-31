@@ -77,7 +77,7 @@ First we'll need to create a directory for JKG, so navigate to the Jedi Academy 
 
 
 
-Second, we'll now need to move the JKGalaxies data into a pk3, navigate back to the git directory where you cloned Jedi Knight Galaxies.  Find the directory called `JKGalaxies`, inside will be a few directories and files (such as `ext_data`, or `JKG_Defaults.cfg`).  We need to pack everything inside this directory (including all of its subdirectories) into a zip file which we will name `z_JKG_Assets5.pk3`.  Move this pk3 file into the JKG subdirectory (where we put cgamex86_64.so and the other .so files).  
+Second, we'll now need to move the JKGalaxies data into a pk3, navigate back to the git directory where you cloned Jedi Knight Galaxies.  Find the directory called `JKGalaxies`, inside will be a few directories and files (such as `ext_data`, or `JKG_Defaults.cfg`).  We need to pack everything inside this directory (including all of its subdirectories) into a zip file which we will name `zz_JKG_Assets5.pk3`.  Move this pk3 file into the JKG subdirectory (where we put cgamex86_64.so and the other .so files).  
 
 Finally, similar to step two we're going to go back to the Jedi Knight Galaxies directory where we cloned the repo, and copy the contents of the `JKGServer` directory into the JKG subdirectory.
 
