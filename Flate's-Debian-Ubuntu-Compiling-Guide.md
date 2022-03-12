@@ -69,7 +69,7 @@ Let's compile:
 
 Note: we want to use clang to compile since the latest version of gcc currently has some bugs that causes JKG to often not build correctly.
 
-This should build everything.  
+This should build everything.  If you want to switch between Release/Debug builds just cd into the build directory and use `ccmake ..` and you can then switch the type of build, configure it and generate.  Then just use make to build.
 
 
 ### 8. Setup Game Directory ###
