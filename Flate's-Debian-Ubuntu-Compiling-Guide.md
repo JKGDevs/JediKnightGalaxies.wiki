@@ -25,12 +25,12 @@ Download and install the required packages for compiling JK2/JKA/JKG game/-sourc
 
 
 ### 5. Build CMake From Scratch ###
-Now let's build CMake from scratch since we want it to be perfectly built into the system:
+Now let's build CMake from scratch since we want it to be perfectly built into the system.  You can check which version is the latest by going [here](https://github.com/Kitware/CMake/releases/latest).  Then just replace the version number with the most current and do the following:
 
 ```cd $HOME/Downloads```  
-```wget https://github.com/Kitware/CMake/releases/download/v3.16.4/cmake-3.16.4.tar.gz```  
-```tar -xzvf cmake-3.16.4.tar.gz```   
-```cd cmake-3.16.4```  
+```wget https://github.com/Kitware/CMake/releases/download/v3.23.0/cmake-3.23.0.tar.gz```  
+```tar -xzvf cmake-3.23.0.tar.gz```   
+```cd cmake-3.23.0```  
 ```sudo apt install libssl-dev curl```  
 ```./bootstrap -- -DCMAKE_BUILD_TYPE:STRING=Release```  
 ```make -j#  (#= Number of assigned CPU Cores + 1)```  
