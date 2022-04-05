@@ -48,7 +48,7 @@ Now select which branch you want to build.  Master is the most stable, while dev
 ```git checkout develop```  
 
 Now, let's open CMakeList in nano (you can use another text editor if you want, but the following explains how to use nano):  
-```nano CmakeList.txt```  
+```nano CMakeList.txt```  
 Change the text file to contain the following text:
 
 ```
