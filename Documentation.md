@@ -1,9 +1,10 @@
 How does the engine work? Where would you start with your change? This is where you'll find out. (Eventually.)
 
-* [[General game overview|Docu: game overview]] - game folder layout, binaries etc.
-* [[Multiplayer Overview]]
-* [[Singleplayer Overview]]
+* [[General game overview|Docu: game overview]] - JKA's game folder layout, binaries etc.
+* [[Extended Data|https://github.com/JKGDevs/JediKnightGalaxies/blob/master/Extended%20Data.txt]] - Documentation for most of the game's variables.
+* [[Server Guide]] - How to host a JKG server etc.
 * [[Compilation Guide]]
+* [[Multiplayer Overview]]
 * TODO
 
 [[Documentation References]]
