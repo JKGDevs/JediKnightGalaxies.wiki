@@ -1,11 +1,11 @@
-# Server Hosting Guide
+# Server Hosting Guide (Phase I)
 
 ## Introduction
 A great way to help participate with the Jedi Knight Galaxies (JKG) community and have fun with your friends is by hosting a server.  JKG can be hosted on a Linux or Window's server.  We recommend Linux, as it is probably the cheapest and easiest to maintain option.  This tutorial will assume you are hosting the device in question on a regular ipv4 DHCP or static address.  As a general reminder when it comes to server security, be sure to make passwords (such as rcon or admin account passwords) at least 16 characters in length and randomly generated and unique to each account/username.  The default passwords configured by JKG's initial configuration are intended to be temporary examples, and SHOULD NOT be used on real servers.  Be sure to keep the operating system on your server up to date and patched.  JKG works great as either a LAN server or an internet facing public server, a ping no greater than 200 is recommended, but the game can still be played with higher latency.  There are a variety of locations available online that can help provide resources to host a server on, or you can host it from the comfort of your own home.  JKG make use of UDP packets to send/receive information.
 
 ### Server Hosts - TODO
 List of places you can rent server's from:
-* In USA
+* In North America
 * In Europe
 * In Australia/Pacific
 * In South America
@@ -13,7 +13,7 @@ List of places you can rent server's from:
 * In Africa
 
 ### Server Naming
-It is recommended you include the server's general location in it's name (eg: USA, EU, AUS, JAP, etc), as player's are often organized by regions and interested in playing with player's with similar pings.  You can find a list of current internet servers [here](https://dark-clan.servegame.com/serverlist_new/serverlist.html#autoRefresh=1&theme=dark&game=jkg&sortBy=humans).  While you are free to include the server's gameversion in the server's name, as of v1.3.23 (and later versions) this information is now contained within the serverinfo broadcast information and displays in the client's UI.
+It is recommended you include the server's general location in it's name (eg: NA, EU, AUS, JAP, etc), as player's are often organized by regions and interested in playing with player's with similar pings.  You can find a list of current internet servers [here](https://dark-clan.servegame.com/serverlist_new/serverlist.html#autoRefresh=1&theme=dark&game=jkg&sortBy=humans).  While you are free to include the server's gameversion in the server's name, as of v1.3.23 (and later versions) this information is now contained within the serverinfo broadcast information and displays in the client's UI.
 
 ### Phase and Version Information
 JKG generally has two public versions available (though this is not always the case): the primary/stable version and the test/beta version.  It is recommended that those wishing to host the latest version (test/beta), be prepared for some instability and more frequent updates.  JKG's versioning system includes an optional letter at the end of the version string (eg: v.1.3.22a), this is used for emergency server-side only fixes.  Client's with the same version number, but with a different or no letter can still join servers hosting a newer version without the letter.  If a client tries to join a server with a different version string (eg: v1.3.22c tries to join v1.3.23), they will receive a message indicating they need to update their client.  Please note that as JKG's development continues to work towards [the phase system release](https://github.com/JKGDevs/JediKnightGalaxies/wiki/Goals), we eventually plan on providing a way for server hosts to enlist to become 'Official' servers.  Official server's hosted by 3rd parties, need to follow a much more stringent configuration and rules, but we also plan on allowing unofficial server hosts to continue hosting their own customized variants of the game that do not adhere to these rules.  This information is subject to change, but we hope to have more information about this will available in Phase II and Phase III.
@@ -90,12 +90,12 @@ set jkg_shop_replenish_time "300"  //how often the vendors refresh their wares (
 set jkg_bounty "225"  //how much is paid out for a bounty (gets multiplied for successive bounties)
 set jkg_allowDodge "1"  //whether or not player's can use roll to 'dodge' damage
 ```
-Here we have more settings specific to JKG.  There are many settings that can be changed here and not listed in the server.cfg all of these can be found in `g_xcvar.h` of the code, but the defaults are recommended.  For example, jkg_underdogBonus if set to 1 will give bonus credits to player's who join the match late and adjust it based on which team is losing.  The other settings listed in the .cfg are the most commonly used that server owner's might want to adjust.  We recommend looking through the rest and changing it to suit your preferences.  The default .cfg contains a customized map cycle for your use, but feel free to make your own or add additional maps your server will be using.  When you're done save the server.cfg.  
+Here we have more settings specific to JKG.  There are many settings that can be changed here and not listed in the server.cfg most of these can be found in [`g_xcvar.h`](https://github.com/JKGDevs/JediKnightGalaxies/blob/master/codemp/game/g_xcvar.h) of the code, but the defaults are recommended.  For example, jkg_underdogBonus if set to 1 will give bonus credits to player's who join the match late and adjust it based on which team is losing.  The other settings listed in the .cfg are the most commonly used that server owner's might want to adjust.  We recommend looking through the rest and changing it to suit your preferences.  The default .cfg contains a customized map cycle for your use, but feel free to make your own or add additional maps your server will be using.  When you're done save the server.cfg.  
 
 Congrats you're almost ready to host your server.
 
 ### Hosting a LAN Server
-We recommend trying this first before hosting a public internet server to give you a feel for things.  A LAN server is one that works only within the local area network, also sometimes referred to as the local intranet.  Only the devices connected to the network the server is on will be able to see and interact with the server.  To start up your dedicated server open up a terminal/cli and navigate to the directory JKG is installed at.  Inside of the jkgalaxies directory you should usually have the following files:
+We recommend trying this first before hosting a public internet server to give you a feel for things.  A LAN server is one that works only within the local area network, also sometimes referred to as the local intranet.  Only the devices connected to the network the server is on will be able to see and interact with the server.  To start up your dedicated server open up a terminal/cli and navigate to the directory JKG is installed at.  Inside of the jkgalaxies directory where JKG is installed, you should usually have the following files:
 
 #### Linux 
 ```
@@ -109,7 +109,16 @@ We recommend trying this first before hosting a public internet server to give y
  |  |  |--- runJKGalaxies.sh
  |  |  |--- runServer.sh
 ```
-Use a text editor (such as vim) to edit runServer.sh it should look like the following:
+Use a text editor (such as vim) to edit runServer.sh it should look like the following: 
+```
+#!/bin/sh
+#this is for a local LAN server
+./jkgalaxiesded.x86_64 +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set dedicated 1 +exec server.cfg
+
+#this is for a dedicated server (don't forget to setup port forwarding)
+#./jkgalaxiesded.x86_64 +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set dedicated 2 +set net_port 29070 +exec server.cfg
+```
+As you can see the two are quite similar, we want to use the first one to host a LAN server, comments are denoted with a line starting with a `#` so you can add or remove a comment to switch between an internet server or a LAN server.
 
 #### Windows 
 ```
@@ -126,13 +135,16 @@ Use a text editor (such as vim) to edit runServer.sh it should look like the fol
  |  |  |--- SDL2.dll
 ```
 Use a text editor (such as notepad) to edit RunServer.bat it should look like the following:
-```::this is for a local LAN server
-jkgalaxiesded.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +map jkg_spaceport 
+```
+::this is for a local LAN server
+jkgalaxiesded.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set dedicated 1 +exec server.cfg
 
 ::this is for a dedicated server (don't forget to setup port forwarding)
 ::jkgalaxiesded.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath ".." +set dedicated 2 +set net_port 29070 +exec server.cfg
 ```
-As you can see in the batch file, there are two settings.  The first is for running a LAN server, this is the one we want to use by default.
+As you can see in the batch file, there are two settings.  The first is for running a LAN server, this is the one we want to use.  `::` denote the line is a comment and ignored by the interpreter.  If you want to switch to an internet server, just put `::` in front of the LAN line and remove them from the front of the dedicated server line.
 
+### Hosting a Dedicated Internet Server
+As you can see from the above LAN example, we can use the same .sh or .bat script file to launch an internet server instead of a LAN one (just use the 2nd line instead).  There is however one other thing we need to do.  You'll need to set your home network's router to allow port forwarding (sometimes also called port mapping or port triggering).  This essentially tells your router to forward incoming and outgoing traffic on the JKG port (by default that's port 29070 or whatever you specified in your runServer script), through your firewall to the relevant machine on the local network.  There is no standardized interface for routers so they all vary a little bit, but you can usually look up instructions for your router on [this site](https://portforward.com/router.htm).  JKG uses UDP traffic (not TCP - some routers will ask you to specify which type).  Once you've saved the settings it usually takes about one minute to begin actually forwarding the relevant traffic.  Make sure you've also configured the server's OS to allow the traffic for that executable through the firewall.  Be aware some ISPs also prevent you from doing this, and you may need to also check with them to make sure they allow port forwarding.  If your router asks if it should forward both internal and external traffic for the port, allow both.  
 
-TODO TODO TODO
+Once you've setup your port forwarding on your router, save the changes and logout of your router.  Go ahead and launch your server's runServer.sh or runServer.bat script and it will start your server.  After a minute or so your servers should send heartbeat packets to the master server(s).  You can test that your server is online, by checking the [Online Server List](https://dark-clan.servegame.com/serverlist_new/serverlist.html#autoRefresh=1&theme=dark&game=jkg).  If it shows up there, it's working.  You could also test it by having a friend on a different network connection try to join your server.
