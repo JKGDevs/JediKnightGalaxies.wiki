@@ -5,16 +5,16 @@
 
 
 ### 1. Download Ubuntu ###
-Download the [Ubuntu 18.04.4 Live Server Image](http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-live-server-amd64.iso) since we want to set this up from scratch as a non-bloated install.
+Download the [Ubuntu 18.04.4 Live Server Image](http://releases.ubuntu.com/18.04.4/ubuntu-18.04.4-live-server-amd64.iso) since we want to set this up from scratch as a non-bloated install.  You can use a newer version if you want, but this guide assumes you are using 18.04.4.
 
 
-Note if you want to do this with a virtual machine it should work just fine, if you need a free one you can get VmWare Workstation Player [here](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/15_0|).
+Note if you want to do this with a virtual machine it should work just fine, if you need a free one you can get VmWare Workstation Player [here](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/16_0|).
 
 ### 2. Install Ubuntu ###
 Go through the install process, agree to installing the OpenSSH package if needed to connect to the VM via SSH (optional).
 
 ### 3. Install GUI (optional) ###
-After logging into the system, we want to install a leightweight, resource-friendly but still full equipped GUI like the Lubuntu one (optional).
+After logging into the system, we want to install a lightweight, resource-friendly GUI like the Lubuntu one (optional).
 
 ```sudo apt install tasksel lubuntu-desktop```
 
@@ -122,4 +122,5 @@ Alternatively, you may wish to make a bash script (.sh) file containing the abov
 This should launch the client.  Keep in mind you can change the parameters of this command arg as needed with your setup, but this is the default setup for official releases (r_fullscreen 0 is not needed, but it is usually convenient to debug the game in windowed mode).
 
 If you were using a virtual machine to compile, copy the compiled .so's and .i386/.x86_64's out of the VM to your native OS or to another machine running Linux.  
-Virtual machines almost always lack the graphics drivers required to play the game directly.
+
+Note: Virtual machines almost always lack the graphics drivers required to play the game directly.
