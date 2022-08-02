@@ -59,7 +59,14 @@ set sv_timeout 800
 set sv_allowDownload "0" // Do not set to 1
 set sv_floodProtect "0" // We don't need this primitive flood protection
 ```
-Here you can change the name of your server (sv_hostname) to what you'd like.  The default name is 'Put your Server Name Here'.  Some other important settings are also covered here.  g_motd sets the server's message of the day, which is displayed to clients upon joining.  Note this feature is currently disabled in JKG.  sv_pure 0 allows clients to use mods such as skins while playing, if set to 1, they must have identical assets to the server to join.  sv_fps sets the frame rate of the server (not client), the default is 40 and we don't recommend using other variables.  sv_maxRate is the maximum rate of data allowed to be sent in frames, higher is generally better (eg: 40000), but can cause lag and other issues on clients that have a poor connection, but generally makes for a smoother connection for clients that can handle it.  If you want to accommodate player's with poor quality connections, low bandwidth and high ping, we recommend a lower setting (eg: 10000).  LAN server's should probably use the highest setting possible.  sv_timeout is how high a ping a client is allowed to have before they are timed out.  JKG should not use sv_allowDownload or sv_floodProtect so these are disabled by default.
+* sv_hostname let's us set the name of your server to what you'd like.  The default name is 'Put your Server Name Here'.  Some other important settings are also covered here.  
+* g_motd sets the server's message of the day, which is displayed to clients upon joining.  Note this feature is currently disabled in JKG.  
+* sv_pure determines if clients are not allowed to use mods such as skins while playing, if set to 1, they must have identical assets to the server to join.  
+* sv_fps sets the frame rate of the server (not client), the default is 40 and we don't recommend using other variables.  
+* sv_maxRate is the maximum rate of data allowed to be sent in frames, higher is generally better (eg: 40000), but can cause lag and other issues on clients that have a poor connection, but generally makes for a smoother gameplay experience for clients that can handle it.  If you want to accommodate player's with poor quality connections, low bandwidth and high ping, we recommend a lower setting (eg: 10000).  LAN server's should probably use the highest setting possible.  
+* sv_timeout is how high a ping a client is allowed to have before they are timed out.  
+
+JKG should not use sv_allowDownload or sv_floodProtect so these are disabled by default.
 
 ```
 set jkg_name "JKG Server" // Server name to use when registering
@@ -148,3 +155,12 @@ As you can see in the batch file, there are two settings.  The first is for runn
 As you can see from the above LAN example, we can use the same .sh or .bat script file to launch an internet server instead of a LAN one (just use the 2nd line instead).  There is however one other thing we need to do.  You'll need to set your home network's router to allow port forwarding (sometimes also called port mapping or port triggering).  This essentially tells your router to forward incoming and outgoing traffic on the JKG port (by default that's port 29070 or whatever you specified in your runServer script), through your firewall to the relevant machine on the local network.  There is no standardized interface for routers so they all vary a little bit, but you can usually look up instructions for your router on [this site](https://portforward.com/router.htm).  JKG uses UDP traffic (not TCP - some routers will ask you to specify which type).  Once you've saved the settings it usually takes about one minute to begin actually forwarding the relevant traffic.  Make sure you've also configured the server's OS to allow the traffic for that executable through the firewall.  Be aware some ISPs also prevent you from doing this, and you may need to also check with them to make sure they allow port forwarding.  If your router asks if it should forward both internal and external traffic for the port, allow both.  
 
 Once you've setup your port forwarding on your router, save the changes and logout of your router.  Go ahead and launch your server's runServer.sh or runServer.bat script and it will start your server.  After a minute or so your servers should send heartbeat packets to the master server(s).  You can test that your server is online, by checking the [Online Server List](https://dark-clan.servegame.com/serverlist_new/serverlist.html#autoRefresh=1&theme=dark&game=jkg).  If it shows up there, it's working.  You could also test it by having a friend on a different network connection try to join your server.
+
+### Recommendations
+Because software sometimes crashes due to undiscovered bugs, its probably a good idea to setup a restart script for your runServer script (or make the script a service).  This way if the jkgalaxiesded.x86 executable crashes, you can have the server reboot on its own.  For example, with a bash script you could do the following:
+```bash
+until runServer.sh; do
+    echo "Server crashed with exit code $?.  Restarting..." >&2
+    sleep 1
+done
+```
