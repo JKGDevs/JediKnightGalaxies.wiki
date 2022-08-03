@@ -166,3 +166,13 @@ until ./runServer.sh; do
     sleep 1
 done
 ```
+This script will restart everytime the server crashes, but not restart if the server is shutdown normally (the executable returns a 0).  If you want to have it restart everytime even if the server receives a shutdown command, you could change it to this instead:
+```bash
+#!/bin/bash
+
+while true; do
+    ./runServer.sh
+    echo "Server stopped (exit code: $?).  Restarting..." > &2
+    sleep 1
+done
+```
