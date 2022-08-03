@@ -159,7 +159,9 @@ Once you've setup your port forwarding on your router, save the changes and logo
 ### Recommendations
 Because software sometimes crashes due to undiscovered bugs, its probably a good idea to setup a restart script for your runServer script (or make the script a service).  This way if the jkgalaxiesded.x86 executable crashes, you can have the server reboot on its own.  For example, with a bash script you could do the following:
 ```bash
-until runServer.sh; do
+#!/bin/bash
+
+until ./runServer.sh; do
     echo "Server crashed with exit code $?.  Restarting..." >&2
     sleep 1
 done
