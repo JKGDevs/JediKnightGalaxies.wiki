@@ -156,8 +156,13 @@ As you can see from the above LAN example, we can use the same .sh or .bat scrip
 
 Once you've setup your port forwarding on your router, save the changes and logout of your router.  Go ahead and launch your server's runServer.sh or runServer.bat script and it will start your server.  After a minute or so your servers should send heartbeat packets to the master server(s).  You can test that your server is online, by checking the [Online Server List](https://dark-clan.servegame.com/serverlist_new/serverlist.html#autoRefresh=1&theme=dark&game=jkg).  If it shows up there, it's working.  You could also test it by having a friend on a different network connection try to join your server.
 
-### Recommendations
-Because software sometimes crashes due to undiscovered bugs, its probably a good idea to setup a restart script for your runServer script (or make the script a service).  This way if the jkgalaxiesded.x86 executable crashes, you can have the server reboot on its own.  For example, with a bash script you could do the following:
+## Recommendations
+
+### Scripts
+Because software sometimes crashes due to undiscovered bugs, its probably a good idea to setup a restart script for your runServer script (or make the script a service).  This way if the jkgalaxiesded.x86 executable crashes, you can have the server reboot on its own.  
+
+#### Linux
+For example, on Linux with a bash script you could do the following:
 ```bash
 #!/bin/bash
 
@@ -165,7 +170,7 @@ until ./runServer.sh; do
     echo "Server crashed with exit code $?.  Restarting..." >&2
     sleep 1
 done
-```
+```  
 This script will restart everytime the server crashes, but not restart if the server is shutdown normally (the executable returns a 0).  
 
 If you want to have it restart everytime even if the server receives a shutdown command, you could change it to this instead:
@@ -177,4 +182,25 @@ while true; do
     echo "Server stopped (exit code: $?).  Restarting..." >&2
     sleep 1
 done
+```  
+
+
+#### Windows
+The windows equivalent would be something like this:
+```bat
+::restart server
+@echo off
+:loop
+./runServer.bat
+TIMEOUT /T 1
+GOTO:loop
 ```
+However, we would recommend you use a service on Windows as this will provide a lot more flexibility.
+
+
+### Common Errors
+_"When people try to join, they get 'Awaiting Connection...` with the number of seconds they've been waiting"?_
+Usually this means the server cannot be reached by the client if more than a few seconds go by.  The server most likely has configured something incorrectly, such as their port forwarding.
+
+_"When people join their weapon keeps automatically swapping and can't fire"_
+This usually happens if the client's asset5.pk3 contents mismatches with the server's.  Usually the client needs to update to the correct asset5.pk3 or the server could also be hosting out of date files.
