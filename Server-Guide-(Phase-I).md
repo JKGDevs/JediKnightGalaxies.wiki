@@ -174,7 +174,7 @@ If you want to have it restart everytime even if the server receives a shutdown 
 
 while true; do
     ./runServer.sh
-    echo "Server stopped (exit code: $?).  Restarting..." > &2
+    echo "Server stopped (exit code: $?).  Restarting..." >&2
     sleep 1
 done
 ```
