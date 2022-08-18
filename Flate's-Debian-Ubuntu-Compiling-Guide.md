@@ -51,13 +51,10 @@ Now, let's open CMakeList in nano (you can use another text editor if you want, 
 ```nano CMakeLists.txt```  
 Change the following line in the text file:
 
-Before:
-```
-option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" OFF)```
+```option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" OFF)```  
 
-After:
-```
-option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" ON)```
+To the following:
+```option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" ON)```  
 
 To save your changes, use Ctrl+o -> [Enter] -> Ctrl+x
 
