@@ -48,16 +48,16 @@ Now select which branch you want to build.  Master is the most stable, while dev
 ```git checkout develop```  
 
 Now, let's open CMakeList in nano (you can use another text editor if you want, but the following explains how to use nano):  
-```nano CMakeList.txt```  
-Change the text file to contain the following text:
+```nano CMakeLists.txt```  
+Change the following line in the text file:
 
-```
 Before:
-option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" OFF)
+```
+option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" OFF)```
 
 After:
-option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" ON)
 ```
+option(BuildPortableVersion "Build portable version (does not read or write files from your user/home directory" ON)```
 
 To save your changes, use Ctrl+o -> [Enter] -> Ctrl+x
 
