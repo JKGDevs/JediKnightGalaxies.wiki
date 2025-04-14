@@ -72,7 +72,8 @@ If you are attempting to build 32-bit binaries under 64-bit Linux, chances are y
 
 ## Launching the game.
 At the moment JKG requires several startup arguments to function properly.  A typical launch will look something like this:  
-```jkgalaxies.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath "C:\Program Files (x86)\Steam\steamapp\Jedi Academy\base\GameData"```  
+```jkgalaxies.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath "C:\Program Files (x86)\Steam\steamapp\Jedi Academy\base\GameData"
+```  
 fs_game specifies the mod being run, fs_cdpath specifies where to find JKG's assets, fs_basepath specifies where to find JKA's assets.  We recommend setting up a script to make launching the game easier after each compile for testing purposes.
 
 # Step-by-Step Guide 
