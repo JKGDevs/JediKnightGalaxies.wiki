@@ -67,12 +67,19 @@ Compiling the source code depends on the project/makefile generated. Instruction
 
 ### Multiarch builds
 If you are attempting to build 32-bit binaries under 64-bit Linux, chances are you will be able to make use of multiarch support in most modern Linux distros. If you are having problems, then we suggest creating a 32-bit chroot and building inside of the chroot.
-```
 
 ## Launching the game.
 At the moment JKG requires several startup arguments to function properly.  A typical launch will look something like this:  
-```jkgalaxies.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath "C:\Program Files (x86)\Steam\steamapp\Jedi Academy\base\GameData"
+Windows:
+```batch
+jkgalaxies.x86.exe +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath "C:\Program Files (x86)\Steam\steamapp\Jedi Academy\base\GameData"
 ```  
+or
+Linux:
+```bash
+jkgalaxies.x86_64 +set fs_game "JKG" +set fs_cdpath "." +set fs_basepath "/home/username/.local/share/Steam/steamapps/common/Jedi Academy/GameData"
+```
+
 fs_game specifies the mod being run, fs_cdpath specifies where to find JKG's assets, fs_basepath specifies where to find JKA's assets.  We recommend setting up a script to make launching the game easier after each compile for testing purposes.
 
 # Step-by-Step Guide 
