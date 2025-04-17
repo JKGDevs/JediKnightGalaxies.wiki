@@ -5,7 +5,7 @@ We use [Git](https://git-scm.com/) for our software versioning control and you s
 # Generating project files
 We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. The following instructions explain how to use CMake and compile the JKG source code for Linux or Windows.  We recommend using [Microsoft Visual Studio (Community)](https://visualstudio.microsoft.com/) on Windows to install the MSVC.
 
-1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), they're part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries can be used.) On Ubuntu/Debian based versions of Linux run the following commands in terminal to acquire necessary dependencies:  
+1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), dependencies are part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries can be used.) Windows users will need to add CMake to the system PATH.  On Ubuntu/Debian based versions of Linux run the following commands in terminal to acquire necessary dependencies:  
 ```bash
 $ sudo apt update
 $ sudo apt install build-essential cmake cmake-curses-gui libjpeg-dev libpng-dev zlib1g-dev libsdl2-dev
