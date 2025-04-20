@@ -3,9 +3,20 @@ The source code for Jedi Knight Galaxies, can be downloaded from the [git reposi
 We use [Git](https://git-scm.com/) for our software versioning control and you should use it to keep your local repo up to date, and submit new push/pull requests with your changes.  Once you've installed Git, you can clone the repo to your local device using either the cmd `git clone https://github.com/JKGDevs/JediKnightGalaxies.git` or `git clone git@github.com:JKGDevs/JediKnightGalaxies.git` (if using [SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)).  Before beginning, we recommended first installing JKG on the device from [jkgalaxies.net](https://www.jkgalaxies.net/download.html) so you have all the assets and an understanding of how the project should look and behave.
 
 # Generating project files
-We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. The following instructions explain how to use CMake and compile the JKG source code for Linux or Windows.  We recommend using [Microsoft Visual Studio (Community)](https://visualstudio.microsoft.com/) on Windows to install the MSVC.
+We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. The following instructions explain how to use CMake and compile the JKG source code for Linux or Windows.  We recommend using [Microsoft Visual Studio (Community)](https://visualstudio.microsoft.com/) on Windows to install/use the MSVC compiler.  When installing Visual Studio you'll need to select the Desktop development with C++ workload section.  Only the core editor, and MSVC v143 (or later version) - VS 2022 C++ component are necessary to be selected to compile JKG. However some other components like C++ Build Insights, Just-In-Time debugger, C++ Profiling, C++ CMake tools, and IntelliCode might be useful for debugging/developing/and testing JKG (but are not necessary).  
+<details>
+<summary>Click for Example Picture</summary>
 
-1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), dependencies are part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries can be used.) Windows users will need to add CMake to the system PATH.  On Ubuntu/Debian based versions of Linux run the following commands in terminal to acquire necessary dependencies:  
+![image](https://github.com/user-attachments/assets/dd00f052-8b63-4681-8870-19482c3dda8d)
+
+</details>
+
+***
+
+
+1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), dependencies are part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries can be used.) Windows users will need to add CMake to the system PATH (the CMake installer should prompt you to do this automatically).  
+
+On Ubuntu/Debian based versions of Linux run the following commands in terminal to acquire necessary dependencies:  
 ```bash
 $ sudo apt update
 $ sudo apt install build-essential cmake cmake-curses-gui libjpeg-dev libpng-dev zlib1g-dev libsdl2-dev
@@ -13,7 +24,7 @@ $ sudo apt install build-essential cmake cmake-curses-gui libjpeg-dev libpng-dev
 Otherwise, adapt your distro's package manager to install the following libraries: cmake, libjpeg, libpng, zlib1g, libsdl2, make, gcc, g++, libc, git  
 If you are on Windows, manually install [CMake](http://www.cmake.org/) and [Git](https://git-scm.com/downloads/win) or use a package manager.  We require CMake v2.8.8 (or higher).  
 
-2. On Windows simply click on `CreateVisualStudio2022Projects.bat` and it will run a script using CMake to generate a Visual Studio solution in the build directory (you can open it by clicking on `Jedi Knight Galaxies.sln`.  
+2. On Windows make sure to restart the machine, after installing Visual Studio and CMake before proceeding.  After doing so, simply click on `CreateVisualStudio2022Projects.bat` and it will run a script using CMake to generate a Visual Studio solution in the build directory (you can open it by clicking on `Jedi Knight Galaxies.sln`).  
 3. On Linux, go to the directory where the JKG source code is located, and create a `build` folder (`mkdir build`).  In the `build` folder, run `cmake ..` the project/make files will now be generated for you for your platform's primary build tool. If you wish to use a different generator to generate different project/makefiles (e.g., generating mingw32 makefiles on Windows), you can specify a generator using the `-G` flag: `cmake .. -G <generator-name>`. A list of generators can be found by typing `cmake -h`.  
 A GUI console tool is available through the cmake-curses-gui package installed earlier that may be simpler to use than plain cmake, simply do `ccmake ..` to bring up the interface, there you can more easily toggle options such as the CMAKE_BUILD_TYPE (eg: debug vs release) to configure and generate the makefiles before running make.  
 4. The generated project/makefile can be found in the `build` directory.  Change directories to it.
