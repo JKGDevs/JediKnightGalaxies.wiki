@@ -53,6 +53,7 @@ The directory structure should look something like this:
     zz_JKG_Assets3.pk3    //contains sound (and some texture) assets
     zz_JKG_Assets4.pk3    //contains gfx (textures) and efx/shader assets
     zz_JKG_Assets5.pk3    //contains code-like data assets (constants, cfg, etc)
+    zz_JKG_EXT_Assets0.pk3 //contains 3rd party assets, JKG has permission to use
 
     <server>
         accountlist.json    //contains accounts created by the JKG login system
