@@ -15,7 +15,7 @@ Orange dots are recommended, but not required.
 ***
 
 
-1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), dependencies are part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries can be used.) Windows users will need to add CMake to the system PATH (the CMake installer should prompt you to do this automatically).  
+1. Get the dependencies. On Windows, aside from [Git](https://git-scm.com/) and [CMake](http://www.cmake.org/), dependencies are part of Visual Studio's runtime libraries, or they're included in the JKG source code (although external version of the libraries may be used.) Windows users will need to add CMake to the system PATH (the CMake installer should prompt you to do this automatically).  
 
 On Ubuntu/Debian based versions of Linux run the following commands in terminal to acquire necessary dependencies:  
 ```bash
